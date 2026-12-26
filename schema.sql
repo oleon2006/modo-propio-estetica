@@ -1,0 +1,15 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS studio_state (id INTEGER PRIMARY KEY CHECK(id=1), version INTEGER NOT NULL DEFAULT 0, data TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS payment_orders (
+ appointment_id TEXT PRIMARY KEY, ref TEXT UNIQUE NOT NULL, idem TEXT UNIQUE NOT NULL,
+ amount INTEGER NOT NULL CHECK(amount>0), payer_email TEXT NOT NULL, order_id TEXT UNIQUE,
+ checkout_url TEXT, status TEXT NOT NULL DEFAULT 'creating', paid_amount INTEGER NOT NULL DEFAULT 0,
+ updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS whatsapp_messages (
+ id TEXT PRIMARY KEY, phone TEXT NOT NULL, name TEXT NOT NULL DEFAULT '', direction TEXT NOT NULL CHECK(direction IN ('in','out')),
+ body TEXT NOT NULL, kind TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'received', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS wa_phone ON whatsapp_messages(phone,created_at);
+CREATE TABLE IF NOT EXISTS rate_limits (key TEXT PRIMARY KEY, window_start INTEGER NOT NULL, hits INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS sessions (id TEXT PRIMARY KEY, expires INTEGER NOT NULL);

@@ -1,0 +1,12 @@
+{
+  "name": "modo-propio-estetica",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check public/app.js && node --check public/book.js && node --check functions/api/[[path]].js && node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
